@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poper.ai — Influencer Outreach Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080c;--surface:#101014;--card:#141418;--card-h:#1a1a20;
+  --border:rgba(255,255,255,0.07);--border-h:rgba(255,255,255,0.14);
+  --accent:#ff5c00;--accent2:#ffb347;--text:#f2f2f2;
+  --muted:#888;--muted2:#555;
+  --green:#22c55e;--blue:#3b82f6;--purple:#a855f7;--teal:#14b8a6;
+  --r:13px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5}
+
+/* ═══ HEADER ═══ */
+header{
+  display:grid;grid-template-columns:1fr 420px;gap:0;
+  border-bottom:1px solid var(--border);position:relative;overflow:hidden;
+  min-height:320px;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 800px 400px at -5% 50%,rgba(255,92,0,.07),transparent 65%),
+             radial-gradient(ellipse 500px 500px at 100% 0%,rgba(255,179,71,.04),transparent 60%);
+  pointer-events:none;
+}
+.hero-left{padding:44px 52px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hero-right{
+  display:flex;align-items:center;justify-content:center;padding:32px 40px 32px 0;
+  position:relative;z-index:1;
+}
+
+/* animated hero illustration */
+.hero-svg-wrap{position:relative;width:340px;height:260px;flex-shrink:0}
+.hero-svg-wrap svg{width:100%;height:100%}
+
+/* floating cards animation */
+@keyframes floatA{0%,100%{transform:translateY(0px) rotate(-2deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes floatB{0%,100%{transform:translateY(0px) rotate(2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes floatC{0%,100%{transform:translateY(0px)}50%{transform:translateY(-6px)}}
+@keyframes pulse{0%,100%{opacity:.7;r:4}50%{opacity:1;r:5.5}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.fc-a{animation:floatA 4s ease-in-out infinite}
+.fc-b{animation:floatB 5s ease-in-out infinite}
+.fc-c{animation:floatC 3.5s ease-in-out infinite}
+.dot-pulse{animation:pulse 2s ease-in-out infinite}
+.dash-anim{animation:dash 1.5s linear infinite}
+
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:24px;
+  animation:fadeInUp .5s ease both}
+.badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:6px}
+.brand-sub{font-size:12px;color:var(--muted);font-weight:500}
+h1{font-size:clamp(26px,3.5vw,46px);font-weight:900;letter-spacing:-2px;line-height:1.07;margin-bottom:12px;
+  animation:fadeInUp .5s .1s ease both}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-sub{color:var(--muted);font-size:13.5px;max-width:520px;line-height:1.7;margin-bottom:28px;
+  animation:fadeInUp .5s .2s ease both}
+.kpis{display:flex;gap:32px;flex-wrap:wrap;animation:fadeInUp .5s .3s ease both}
+.kpi{display:flex;flex-direction:column;gap:2px}
+.kpi-n{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:-.5px}
+.kpi-l{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* ═══ TOOLBAR ═══ */
+.toolbar{padding:13px 52px;border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.012);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill-lbl{font-size:10px;font-weight:700;color:var(--muted2);text-transform:uppercase;
+  letter-spacing:.08em;align-self:center;margin-right:2px;white-space:nowrap}
+.pill{padding:6px 13px;border-radius:99px;border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;
+  transition:all .18s;white-space:nowrap}
+.pill:hover,.pill.on{border-color:var(--accent);color:var(--accent);background:rgba(255,92,0,.08)}
+
+/* partnership filter pill — green tint */
+.pill.partner-on{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.08)}
+
+.toolbar-divider{width:1px;height:22px;background:var(--border);margin:0 4px;align-self:center}
+.srch-wrap{margin-left:auto;position:relative}
+.srch-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.srch{padding:7px 12px 7px 32px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+  color:var(--text);font-family:inherit;font-size:12px;width:200px;outline:none;transition:border-color .2s}
+.srch:focus{border-color:rgba(255,92,0,.5)}
+.srch::placeholder{color:var(--muted2)}
+
+/* ═══ MAIN ═══ */
+main{padding:28px 52px 52px}
+.sec-head{font-size:10px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-head::after{content:'';flex:1;height:1px;background:var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+
+/* ═══ CARD ═══ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;position:relative;transition:border-color .2s,background .2s,transform .22s,box-shadow .22s;
+  overflow:hidden;display:flex;flex-direction:column;gap:13px}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--_ac,var(--accent)),transparent);opacity:0;transition:opacity .25s}
+.card:hover{border-color:var(--border-h);background:var(--card-h);transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.card:hover::before{opacity:1}
+
+/* partnered card gets green accent ring */
+.card.partnered{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.03)}
+.card.partnered::before{background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:1}
+
+/* rank */
+.rank{position:absolute;top:15px;right:15px;font-size:10px;font-weight:700;
+  padding:3px 8px;border-radius:5px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted)}
+.rank.gold{background:rgba(255,92,0,.14);color:var(--accent);border-color:rgba(255,92,0,.3)}
+.rank.silver{background:rgba(168,85,247,.12);color:var(--purple);border-color:rgba(168,85,247,.25)}
+.rank.bronze{background:rgba(20,184,166,.1);color:var(--teal);border-color:rgba(20,184,166,.22)}
+
+/* avatar + info */
+.card-top{display:flex;gap:13px;align-items:flex-start}
+.avi{width:48px;height:48px;border-radius:12px;flex-shrink:0;display:flex;
+  align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.info{flex:1;min-width:0}
+.cname{font-size:15px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.flag{font-size:12px}
+.role{font-size:11px;color:var(--muted)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.niche{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;
+  background:rgba(255,92,0,.1);color:var(--accent);border:1px solid rgba(255,92,0,.18)}
+.tier-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:4px}
+.t-mega{background:rgba(255,92,0,.12);color:var(--accent)}
+.t-macro{background:rgba(168,85,247,.12);color:var(--purple)}
+.t-mid{background:rgba(20,184,166,.12);color:var(--teal)}
+.t-micro{background:rgba(34,197,94,.1);color:var(--green)}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.met{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:8px;padding:9px 10px}
+.met-v{font-size:14px;font-weight:700;letter-spacing:-.3px;color:var(--accent)}
+.met-l{font-size:9px;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+/* copy chip */
+.copy-block{display:flex;flex-direction:column;gap:6px}
+.copy-row{display:flex;align-items:center;gap:8px}
+.copy-ico{font-size:12px;width:16px;flex-shrink:0;color:var(--muted)}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:6px;padding:5px 10px;font-size:11px;color:var(--muted);cursor:pointer;
+  user-select:all;transition:all .18s;flex:1;min-width:0;overflow:hidden}
+.chip:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:var(--text)}
+.chip .val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.chip .cp{font-size:10px;color:var(--muted2);flex-shrink:0;opacity:0;transition:opacity .15s}
+.chip:hover .cp{opacity:1}
+
+/* social row */
+.soc-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.soc{width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:13px;text-decoration:none;transition:all .18s;cursor:pointer}
+.soc:hover{background:rgba(255,255,255,.07);color:var(--text);border-color:rgba(255,255,255,.18)}
+.soc.yt:hover{border-color:#ff0000;color:#ff0000;background:rgba(255,0,0,.07)}
+.soc.ig:hover{border-color:#e1306c;color:#e1306c;background:rgba(225,48,108,.07)}
+.soc.tk:hover{border-color:#25f4ee;color:#25f4ee;background:rgba(37,244,238,.07)}
+.soc.tw:hover{border-color:#e7e7e7;color:#e7e7e7;background:rgba(255,255,255,.07)}
+.soc.li:hover{border-color:#0a66c2;color:#0a66c2;background:rgba(10,102,194,.07)}
+
+/* ═══ PARTNERSHIP TOGGLE ═══ */
+.partner-bar{border-top:1px solid var(--border);padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.partner-label{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.partner-icon{font-size:14px}
+.partner-text{font-size:12px;font-weight:600;color:var(--muted)}
+.partner-text.active{color:var(--green)}
+.partner-badge{
+  display:none;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;
+  background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25);
+  white-space:nowrap;
+}
+.card.partnered .partner-badge{display:inline-block}
+/* toggle switch */
+.toggle-wrap{position:relative;flex-shrink:0}
+.toggle-inp{position:absolute;opacity:0;width:0;height:0}
+.toggle-slider{
+  display:flex;align-items:center;width:42px;height:24px;border-radius:99px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);cursor:pointer;
+  transition:background .25s,border-color .25s;padding:3px;
+}
+.toggle-slider::after{
+  content:'';width:16px;height:16px;border-radius:50%;background:var(--muted);
+  transition:transform .25s,background .25s;
+}
+.toggle-inp:checked + .toggle-slider{background:rgba(34,197,94,.25);border-color:rgba(34,197,94,.5)}
+.toggle-inp:checked + .toggle-slider::after{transform:translateX(18px);background:var(--green)}
+
+/* email template */
+.tmpl-wrap{border-top:1px solid var(--border);padding-top:13px}
+.tmpl-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tmpl-lbl{font-size:10px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.07em}
+.tmpl-copy-btn{font-size:10px;font-weight:600;color:var(--accent);cursor:pointer;
+  padding:3px 8px;border-radius:4px;border:1px solid rgba(255,92,0,.25);background:rgba(255,92,0,.07);
+  transition:all .18s;white-space:nowrap;font-family:inherit}
+.tmpl-copy-btn:hover{background:rgba(255,92,0,.15)}
+.tmpl-body{font-size:11px;line-height:1.7;color:var(--muted);background:rgba(255,255,255,.025);
+  border:1px solid var(--border);border-radius:7px;padding:10px 12px;
+  white-space:pre-wrap;word-break:break-word;max-height:170px;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--muted2) transparent}
+.tmpl-body::-webkit-scrollbar{width:4px}
+.tmpl-body::-webkit-scrollbar-thumb{background:var(--muted2);border-radius:4px}
+
+/* pagination */
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:32px;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap}
+.pg-btn{padding:7px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+  color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.pg-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:rgba(255,92,0,.08)}
+.pg-btn:disabled{opacity:.35;cursor:not-allowed}
+.pg-num{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pg-n{width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  border-radius:7px;border:1px solid var(--border);background:transparent;
+  color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.pg-n:hover{border-color:var(--accent);color:var(--accent)}
+.pg-n.cur{border-color:var(--accent);background:var(--accent);color:#fff}
+
+/* partner summary bar */
+.partner-summary{
+  margin-bottom:18px;padding:12px 16px;border-radius:10px;
+  background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.18);
+  display:none;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.partner-summary.visible{display:flex}
+.ps-icon{font-size:18px}
+.ps-text{font-size:13px;font-weight:600;color:var(--green)}
+.ps-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.ps-avatars{display:flex;margin-left:auto;gap:-6px}
+.ps-ava{width:28px;height:28px;border-radius:8px;border:2px solid var(--bg);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;margin-left:-6px}
+
+/* toast */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--green);color:#000;
+  padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700;
+  opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none;z-index:9999}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* footer */
+footer{padding:20px 52px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-note{font-size:11px;color:var(--muted2);line-height:1.7}
+.foot-note strong{color:var(--muted)}
+.comm-pill{background:rgba(255,92,0,.12);border:1px solid rgba(255,92,0,.25);color:var(--accent);
+  padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+
+.card.hidden{display:none!important}
+
+@media(max-width:900px){
+  header{grid-template-columns:1fr;min-height:auto}
+  .hero-right{display:none}
+  .hero-left{padding:32px 24px}
+}
+@media(max-width:680px){
+  header,main,footer{padding:22px 16px}
+  .hero-left{padding:22px 16px}
+  .toolbar{padding:12px 16px}
+  .srch{width:100%}.srch-wrap{width:100%;margin-left:0}
+  .grid{grid-template-columns:1fr}
+  h1{letter-spacing:-1px}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="hero-left">
+    <div class="brand-row">
+      <span class="badge">🎯 Poper.ai</span>
+      <span class="brand-sub">Influencer Outreach Hub · 35% Commission Program</span>
+    </div>
+    <h1>Reach Your<br><em>Growth Partners</em></h1>
+    <p class="header-sub">50 curated software &amp; marketing creators ranked by reach — built for Poper.ai's affiliate program. Toggle partnership status on each card and filter to track your deals.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-n">50</span><span class="kpi-l">Creators</span></div>
+      <div class="kpi"><span class="kpi-n">35%</span><span class="kpi-l">Commission</span></div>
+      <div class="kpi"><span class="kpi-n" id="kpi-partners">0</span><span class="kpi-l">Partnered</span></div>
+      <div class="kpi"><span class="kpi-n">US·AU·CA·UK</span><span class="kpi-l">Markets</span></div>
+    </div>
+  </div>
+
+  <!-- HERO ILLUSTRATION -->
+  <div class="hero-right">
+    <div class="hero-svg-wrap">
+      <svg viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff5c00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+          <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+          <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#ec4899"/>
+          </linearGradient>
+          <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#14b8a6"/>
+          </linearGradient>
+          <filter id="blur1"><feGaussianBlur stdDeviation="18"/></filter>
+          <filter id="blur2"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+
+        <!-- background glows -->
+        <ellipse cx="170" cy="130" rx="120" ry="90" fill="url(#gOrange)" opacity=".06" filter="url(#blur1)"/>
+        <ellipse cx="80" cy="80" rx="70" ry="50" fill="url(#gBlue)" opacity=".06" filter="url(#blur2)"/>
+        <ellipse cx="260" cy="190" rx="70" ry="50" fill="url(#gPurple)" opacity=".06" filter="url(#blur2)"/>
+
+        <!-- dotted grid -->
+        <g opacity=".15">
+          <g fill="rgba(255,255,255,.5)">
+            <!-- row 1 -->
+            <circle cx="24" cy="24" r="1.2"/><circle cx="60" cy="24" r="1.2"/><circle cx="96" cy="24" r="1.2"/>
+            <circle cx="132" cy="24" r="1.2"/><circle cx="168" cy="24" r="1.2"/><circle cx="204" cy="24" r="1.2"/>
+            <circle cx="240" cy="24" r="1.2"/><circle cx="276" cy="24" r="1.2"/><circle cx="316" cy="24" r="1.2"/>
+            <!-- row 2 -->
+            <circle cx="24" cy="60" r="1.2"/><circle cx="60" cy="60" r="1.2"/><circle cx="96" cy="60" r="1.2"/>
+            <circle cx="132" cy="60" r="1.2"/><circle cx="168" cy="60" r="1.2"/><circle cx="204" cy="60" r="1.2"/>
+            <circle cx="240" cy="60" r="1.2"/><circle cx="276" cy="60" r="1.2"/><circle cx="316" cy="60" r="1.2"/>
+            <!-- row 3 -->
+            <circle cx="24" cy="96" r="1.2"/><circle cx="60" cy="96" r="1.2"/><circle cx="96" cy="96" r="1.2"/>
+            <circle cx="132" cy="96" r="1.2"/><circle cx="168" cy="96" r="1.2"/><circle cx="204" cy="96" r="1.2"/>
+            <circle cx="240" cy="96" r="1.2"/><circle cx="276" cy="96" r="1.2"/><circle cx="316" cy="96" r="1.2"/>
+            <!-- row 4 -->
+            <circle cx="24" cy="132" r="1.2"/><circle cx="60" cy="132" r="1.2"/><circle cx="96" cy="132" r="1.2"/>
+            <circle cx="132" cy="132" r="1.2"/><circle cx="168" cy="132" r="1.2"/><circle cx="204" cy="132" r="1.2"/>
+            <circle cx="240" cy="132" r="1.2"/><circle cx="276" cy="132" r="1.2"/><circle cx="316" cy="132" r="1.2"/>
+            <!-- row 5 -->
+            <circle cx="24" cy="168" r="1.2"/><circle cx="60" cy="168" r="1.2"/><circle cx="96" cy="168" r="1.2"/>
+            <circle cx="132" cy="168" r="1.2"/><circle cx="168" cy="168" r="1.2"/><circle cx="204" cy="168" r="1.2"/>
+            <circle cx="240" cy="168" r="1.2"/><circle cx="276" cy="168" r="1.2"/><circle cx="316" cy="168" r="1.2"/>
+            <!-- row 6 -->
+            <circle cx="24" cy="204" r="1.2"/><circle cx="60" cy="204" r="1.2"/><circle cx="96" cy="204" r="1.2"/>
+            <circle cx="132" cy="204" r="1.2"/><circle cx="168" cy="204" r="1.2"/><circle cx="204" cy="204" r="1.2"/>
+            <circle cx="240" cy="204" r="1.2"/><circle cx="276" cy="204" r="1.2"/><circle cx="316" cy="204" r="1.2"/>
+            <!-- row 7 -->
+            <circle cx="24" cy="240" r="1.2"/><circle cx="60" cy="240" r="1.2"/><circle cx="96" cy="240" r="1.2"/>
+            <circle cx="132" cy="240" r="1.2"/><circle cx="168" cy="240" r="1.2"/><circle cx="204" cy="240" r="1.2"/>
+            <circle cx="240" cy="240" r="1.2"/><circle cx="276" cy="240" r="1.2"/><circle cx="316" cy="240" r="1.2"/>
+          </g>
+        </g>
+
+        <!-- connection lines (animated dashes) -->
+        <line x1="170" y1="130" x2="80" y2="72" stroke="url(#gOrange)" stroke-width="1" stroke-dasharray="4 4" opacity=".4" class="dash-anim"/>
+        <line x1="170" y1="130" x2="260" y2="72" stroke="url(#gBlue)" stroke-width="1" stroke-dasharray="4 4" opacity=".4" class="dash-anim" style="animation-delay:-.5s"/>
+        <line x1="170" y1="130" x2="80" y2="195" stroke="url(#gPurple)" stroke-width="1" stroke-dasharray="4 4" opacity=".4" class="dash-anim" style="animation-delay:-1s"/>
+        <line x1="170" y1="130" x2="260" y2="195" stroke="url(#gGreen)" stroke-width="1" stroke-dasharray="4 4" opacity=".4" class="dash-anim" style="animation-delay:-1.5s"/>
+
+        <!-- center Poper node -->
+        <circle cx="170" cy="130" r="32" fill="url(#gOrange)" opacity=".12"/>
+        <circle cx="170" cy="130" r="28" fill="#141418" stroke="url(#gOrange)" stroke-width="1.5"/>
+        <text x="170" y="124" text-anchor="middle" fill="#ff5c00" font-size="12" font-weight="800" font-family="Inter,sans-serif">poper</text>
+        <text x="170" y="138" text-anchor="middle" fill="rgba(255,92,0,.6)" font-size="8" font-family="Inter,sans-serif">.ai</text>
+
+        <!-- floating creator cards -->
+        <!-- top-left: YouTube creator -->
+        <g class="fc-a" style="transform-origin:80px 72px">
+          <rect x="30" y="44" width="100" height="56" rx="10" fill="#1a1a22" stroke="rgba(255,92,0,.3)" stroke-width="1"/>
+          <rect x="38" y="54" width="20" height="20" rx="6" fill="url(#gOrange)" opacity=".9"/>
+          <text x="44" y="68" fill="white" font-size="11" font-family="Inter,sans-serif" font-weight="800">▶</text>
+          <text x="64" y="63" fill="#f2f2f2" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">YouTuber</text>
+          <text x="64" y="74" fill="rgba(255,255,255,.4)" font-size="7.5" font-family="Inter,sans-serif">2.7M subs</text>
+          <circle cx="115" cy="57" r="4" fill="url(#gGreen)" class="dot-pulse" style="animation-delay:0s"/>
+          <rect x="38" y="80" width="55" height="5" rx="2.5" fill="rgba(255,92,0,.2)"/>
+          <rect x="38" y="80" width="38" height="5" rx="2.5" fill="url(#gOrange)" opacity=".7"/>
+        </g>
+
+        <!-- top-right: Instagram creator -->
+        <g class="fc-b" style="transform-origin:260px 72px">
+          <rect x="210" y="44" width="100" height="56" rx="10" fill="#1a1a22" stroke="rgba(168,85,247,.3)" stroke-width="1"/>
+          <rect x="218" y="54" width="20" height="20" rx="6" fill="url(#gPurple)" opacity=".9"/>
+          <text x="224" y="67" fill="white" font-size="10" font-family="Inter,sans-serif" font-weight="800">📷</text>
+          <text x="244" y="63" fill="#f2f2f2" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">Instagram</text>
+          <text x="244" y="74" fill="rgba(255,255,255,.4)" font-size="7.5" font-family="Inter,sans-serif">1.2M fans</text>
+          <circle cx="295" cy="57" r="4" fill="url(#gGreen)" class="dot-pulse" style="animation-delay:-.7s"/>
+          <rect x="218" y="80" width="55" height="5" rx="2.5" fill="rgba(168,85,247,.2)"/>
+          <rect x="218" y="80" width="44" height="5" rx="2.5" fill="url(#gPurple)" opacity=".7"/>
+        </g>
+
+        <!-- bottom-left: TikTok creator -->
+        <g class="fc-c" style="transform-origin:80px 195px">
+          <rect x="30" y="168" width="100" height="56" rx="10" fill="#1a1a22" stroke="rgba(37,244,238,.3)" stroke-width="1"/>
+          <rect x="38" y="178" width="20" height="20" rx="6" fill="#1a1a22" stroke="rgba(37,244,238,.5)" stroke-width="1"/>
+          <text x="44" y="192" fill="#25f4ee" font-size="11" font-family="Inter,sans-serif" font-weight="800">♪</text>
+          <text x="64" y="187" fill="#f2f2f2" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">TikTok</text>
+          <text x="64" y="198" fill="rgba(255,255,255,.4)" font-size="7.5" font-family="Inter,sans-serif">3.1M fans</text>
+          <circle cx="115" cy="181" r="4" fill="url(#gGreen)" class="dot-pulse" style="animation-delay:-.4s"/>
+          <rect x="38" y="204" width="55" height="5" rx="2.5" fill="rgba(37,244,238,.15)"/>
+          <rect x="38" y="204" width="30" height="5" rx="2.5" fill="#25f4ee" opacity=".6"/>
+        </g>
+
+        <!-- bottom-right: LinkedIn creator -->
+        <g class="fc-b" style="transform-origin:260px 195px;animation-delay:-.8s">
+          <rect x="210" y="168" width="100" height="56" rx="10" fill="#1a1a22" stroke="rgba(59,130,246,.3)" stroke-width="1"/>
+          <rect x="218" y="178" width="20" height="20" rx="6" fill="url(#gBlue)" opacity=".9"/>
+          <text x="223" y="192" fill="white" font-size="10" font-family="Inter,sans-serif" font-weight="800">in</text>
+          <text x="244" y="187" fill="#f2f2f2" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">LinkedIn</text>
+          <text x="244" y="198" fill="rgba(255,255,255,.4)" font-size="7.5" font-family="Inter,sans-serif">530K follows</text>
+          <circle cx="295" cy="181" r="4" fill="url(#gGreen)" class="dot-pulse" style="animation-delay:-1.2s"/>
+          <rect x="218" y="204" width="55" height="5" rx="2.5" fill="rgba(59,130,246,.2)"/>
+          <rect x="218" y="204" width="48" height="5" rx="2.5" fill="url(#gBlue)" opacity=".7"/>
+        </g>
+
+        <!-- partnership connected nodes (small dots) -->
+        <circle cx="80" cy="72" r="6" fill="#141418" stroke="url(#gOrange)" stroke-width="1.5"/>
+        <circle cx="80" cy="72" r="3" fill="url(#gOrange)"/>
+        <circle cx="260" cy="72" r="6" fill="#141418" stroke="url(#gBlue)" stroke-width="1.5"/>
+        <circle cx="260" cy="72" r="3" fill="url(#gBlue)"/>
+        <circle cx="80" cy="195" r="6" fill="#141418" stroke="url(#gPurple)" stroke-width="1.5"/>
+        <circle cx="80" cy="195" r="3" fill="url(#gPurple)"/>
+        <circle cx="260" cy="195" r="6" fill="#141418" stroke="url(#gGreen)" stroke-width="1.5"/>
+        <circle cx="260" cy="195" r="3" fill="url(#gGreen)"/>
+
+        <!-- 35% commission label -->
+        <g>
+          <rect x="132" y="155" width="76" height="22" rx="6" fill="#141418" stroke="rgba(255,92,0,.4)" stroke-width="1"/>
+          <text x="170" y="170" text-anchor="middle" fill="#ff5c00" font-size="9.5" font-weight="700" font-family="Inter,sans-serif">35% Commission</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ TOOLBAR ═══════════════ -->
+<div class="toolbar">
+  <span class="pill-lbl">Platform:</span>
+  <button class="pill on" onclick="fltPlat('all',this)">All</button>
+  <button class="pill" onclick="fltPlat('youtube',this)">▶ YouTube</button>
+  <button class="pill" onclick="fltPlat('instagram',this)">📷 Instagram</button>
+  <button class="pill" onclick="fltPlat('tiktok',this)">♪ TikTok</button>
+  <button class="pill" onclick="fltPlat('linkedin',this)">💼 LinkedIn</button>
+
+  <div class="toolbar-divider"></div>
+
+  <span class="pill-lbl">Status:</span>
+  <button class="pill" id="partner-filter-btn" onclick="togglePartnerFilter(this)">🤝 Partners Only</button>
+
+  <div class="srch-wrap">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="srch" placeholder="Search creators…" oninput="doSearch(this.value)">
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+  <!-- partnership summary bar -->
+  <div class="partner-summary" id="partner-summary">
+    <span class="ps-icon">🤝</span>
+    <div>
+      <div class="ps-text" id="ps-text">0 Partnerships Active</div>
+      <div class="ps-sub">Toggle the switch on any card to mark a creator as partnered</div>
+    </div>
+    <div class="ps-avatars" id="ps-avatars"></div>
+  </div>
+
+  <p class="sec-head" id="sec-head">50 Creators · Showing page 1 of 5</p>
+  <div class="grid" id="grid"></div>
+  <div class="pagination" id="pg"></div>
+</main>
+
+<footer>
+  <div class="foot-note">
+    <strong>Poper.ai Affiliate Program</strong> — 35% commission per paying customer on Lifetime &amp; 12-month plans.<br>
+    Data sourced from SPEAKRJ, HypeAuditor &amp; public pages · May 2026. Toggle 🤝 to track your partnerships.
+  </div>
+  <div class="comm-pill">35% per sale</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════
+// CREATOR DATA — 50 creators
+// ═══════════════════════════════════════════════
+const DATA = [
+{name:"Gary Vaynerchuk (GaryVee)",flag:"🇺🇸",role:"Entrepreneur / Social Media Marketing",niche:"Social & Biz",tier:"mega",plat:"youtube instagram tiktok linkedin",stats:[{v:"4.67M",l:"YT Subs"},{v:"10M",l:"IG Followers"},{v:"14.9M",l:"TikTok Fans"}],email:"info@vaynermedia.com",phone:null,soc:{yt:"https://youtube.com/@garyvee",ig:"https://instagram.com/garyvee",tk:"https://tiktok.com/@garyvee",tw:"https://x.com/garyvee",li:"https://linkedin.com/in/garyvaynerchuk"},color:"linear-gradient(135deg,#ff5c00,#ff9a00)",note:"His audience is SMB founders & marketers — Poper's exact ICP"},
+{name:"Alex Hormozi",flag:"🇺🇸",role:"Business Scaling / Acquisition.com",niche:"Business Growth",tier:"mega",plat:"youtube instagram tiktok",stats:[{v:"3.87M",l:"YT Subs"},{v:"4.2M",l:"IG Followers"},{v:"3.1M",l:"TikTok Fans"}],email:"team@acquisition.com",phone:null,soc:{yt:"https://youtube.com/@alexhormozi",ig:"https://instagram.com/hormozi",tk:"https://tiktok.com/@hormozi",tw:"https://x.com/AlexHormozi"},color:"linear-gradient(135deg,#1a1a1a,#444)",note:"Massive trust with entrepreneurs who invest in marketing tools"},
+{name:"Neil Patel",flag:"🇺🇸",role:"Digital Marketing / SEO",niche:"Marketing Tools",tier:"mega",plat:"youtube instagram linkedin",stats:[{v:"1.53M",l:"YT Subs"},{v:"495K",l:"IG Followers"},{v:"571K",l:"LinkedIn"}],email:"neil@neilpatel.com",phone:null,soc:{yt:"https://youtube.com/@neilpatel",ig:"https://instagram.com/neilkpatel",tw:"https://x.com/neilpatel",li:"https://linkedin.com/in/neilkpatel"},color:"linear-gradient(135deg,#a855f7,#ec4899)",note:"Constantly reviews conversion & lead-gen tools — perfect fit"},
+{name:"Think Media (Sean Cannell)",flag:"🇺🇸",role:"YouTube Growth / Video Tools",niche:"Creator Tools",tier:"mega",plat:"youtube instagram",stats:[{v:"2.72M",l:"YT Subs"},{v:"350K",l:"IG Followers"},{v:"500K",l:"Newsletter"}],email:"media@thinkmedia.com",phone:null,soc:{yt:"https://youtube.com/@ThinkMedia",ig:"https://instagram.com/seancannell",tw:"https://x.com/seancannell"},color:"linear-gradient(135deg,#dc2626,#b91c1c)",note:"Reviews tools used by content creators & small business owners"},
+{name:"Noah Kagan",flag:"🇺🇸",role:"AppSumo Founder / Entrepreneur",niche:"SaaS Tools",tier:"mega",plat:"youtube instagram",stats:[{v:"1.02M",l:"YT Subs"},{v:"150K",l:"IG Followers"},{v:"200K",l:"Newsletter"}],email:"hola@okdork.com",phone:null,soc:{yt:"https://youtube.com/@noahkagan",ig:"https://instagram.com/noahkagan",tw:"https://x.com/noahkagan",li:"https://linkedin.com/in/noahkagan"},color:"linear-gradient(135deg,#f97316,#facc15)",note:"AppSumo founder — his audience actively buys SaaS lifetime deals"},
+{name:"Evan Carmichael",flag:"🇨🇦",role:"Entrepreneur / Mindset & Tools",niche:"Business Growth",tier:"mega",plat:"youtube instagram",stats:[{v:"4.12M",l:"YT Subs"},{v:"310K",l:"IG Followers"},{v:"200K",l:"X Followers"}],email:"evan@evancarmichael.com",phone:null,soc:{yt:"https://youtube.com/@EvanCarmichael",ig:"https://instagram.com/evancarmichael",tw:"https://x.com/EvanCarmichael"},color:"linear-gradient(135deg,#dc2626,#f97316)",note:"Millions of entrepreneurs follow him — great for brand awareness"},
+{name:"Pat Flynn (Smart Passive Income)",flag:"🇺🇸",role:"Affiliate Marketing / Passive Income",niche:"Affiliate & Tools",tier:"macro",plat:"youtube instagram",stats:[{v:"356K",l:"YT Subs"},{v:"170K",l:"IG Followers"},{v:"150K",l:"Newsletter"}],email:"support@smartpassiveincome.com",phone:null,soc:{yt:"https://youtube.com/@PatFlynn",ig:"https://instagram.com/patflynn",tw:"https://x.com/PatFlynn",li:"https://linkedin.com/in/patflynn3"},color:"linear-gradient(135deg,#3b82f6,#06b6d4)",note:"His audience trusts affiliate tool recommendations — high conversion"},
+{name:"Simon Squibb",flag:"🇬🇧",role:"Startup Entrepreneur / Viral Business",niche:"Business Growth",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"1.21M",l:"YT Subs"},{v:"750K",l:"IG Followers"},{v:"1.4M",l:"TikTok Fans"}],email:"hello@simonsquibb.com",phone:null,soc:{yt:"https://youtube.com/@SimonSquibb",ig:"https://instagram.com/simonsquibb",tk:"https://tiktok.com/@simonsquibb"},color:"linear-gradient(135deg,#38bdf8,#818cf8)",note:"Huge UK & AUS reach — perfect for Poper's non-US expansion"},
+{name:"Dan Martell",flag:"🇨🇦",role:"SaaS Coach / Founder",niche:"SaaS Growth",tier:"macro",plat:"youtube instagram linkedin",stats:[{v:"910K",l:"YT Subs"},{v:"210K",l:"IG Followers"},{v:"180K",l:"LinkedIn"}],email:"hello@danmartell.com",phone:null,soc:{yt:"https://youtube.com/@DanMartell",ig:"https://instagram.com/danmartell",tw:"https://x.com/danmartell",li:"https://linkedin.com/in/dtmartell"},color:"linear-gradient(135deg,#7c3aed,#2563eb)",note:"Directly targets SaaS founders and marketers — premium audience"},
+{name:"Adam Erhart",flag:"🇦🇺",role:"Marketing Strategy / Online Tools",niche:"Marketing SaaS",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"1.06M",l:"YT Subs"},{v:"183K",l:"IG Followers"},{v:"90K",l:"TikTok Fans"}],email:"adam@marketingmadeinsider.com",phone:null,soc:{yt:"https://youtube.com/@AdamErhart",ig:"https://instagram.com/adamerhart",tk:"https://tiktok.com/@adamerhart",tw:"https://x.com/adamerhart"},color:"linear-gradient(135deg,#ec4899,#f97316)",note:"Australian creator — excellent reach for Poper's AUS market"},
+{name:"Primal Video (Justin Brown)",flag:"🇦🇺",role:"Video Business / Creator Tools",niche:"Creator Tools",tier:"macro",plat:"youtube instagram",stats:[{v:"1.19M",l:"YT Subs"},{v:"83K",l:"IG Followers"},{v:"95K",l:"Newsletter"}],email:"hello@primalvideo.com",phone:null,soc:{yt:"https://youtube.com/@PrimalVideo",ig:"https://instagram.com/primalvideo",tw:"https://x.com/primalvideo"},color:"linear-gradient(135deg,#ef4444,#f97316)",note:"Top Australian tech creator — ideal for AUS market penetration"},
+{name:"Darrel Wilson",flag:"🇺🇸",role:"WordPress / Website Builder Tools",niche:"Web Software",tier:"macro",plat:"youtube instagram",stats:[{v:"820K",l:"YT Subs"},{v:"64K",l:"IG Followers"},{v:"80K",l:"Newsletter"}],email:"darrel@darrelwilson.com",phone:null,soc:{yt:"https://youtube.com/@darrelwilson",ig:"https://instagram.com/darrelwilson",tw:"https://x.com/darrelwilson"},color:"linear-gradient(135deg,#6366f1,#a855f7)",note:"Reviews website tools & plugins — Poper popup tool is a natural fit"},
+{name:"Ahrefs",flag:"🇸🇬",role:"SEO / Content Marketing Tools",niche:"SEO Tools",tier:"macro",plat:"youtube linkedin",stats:[{v:"581K",l:"YT Subs"},{v:"180K",l:"X Followers"},{v:"200K",l:"LinkedIn"}],email:"partnerships@ahrefs.com",phone:null,soc:{yt:"https://youtube.com/@ahrefs",tw:"https://x.com/ahrefs",li:"https://linkedin.com/company/ahrefs"},color:"linear-gradient(135deg,#14b8a6,#22c55e)",note:"Their audience obsesses over conversion tools — co-marketing potential"},
+{name:"Wes McDowell",flag:"🇺🇸",role:"Website Conversions / Lead Gen",niche:"Lead Gen Tools",tier:"macro",plat:"youtube instagram",stats:[{v:"461K",l:"YT Subs"},{v:"42K",l:"IG Followers"},{v:"30K",l:"Newsletter"}],email:"wes@thewesbiz.com",phone:null,soc:{yt:"https://youtube.com/@WesMcDowellInc",ig:"https://instagram.com/wes.mcdowell",tw:"https://x.com/WesMcDowellInc"},color:"linear-gradient(135deg,#0ea5e9,#6366f1)",note:"Covers popup & lead gen tools directly — highest product-market fit"},
+{name:"Roberto Blake",flag:"🇺🇸",role:"Creator Economy / Marketing Tools",niche:"Creator Tools",tier:"macro",plat:"youtube instagram",stats:[{v:"771K",l:"YT Subs"},{v:"107K",l:"IG Followers"},{v:"80K",l:"Newsletter"}],email:"business@robertoblake.io",phone:null,soc:{yt:"https://youtube.com/@robertoblake",ig:"https://instagram.com/robertoblake",tw:"https://x.com/robertoblake"},color:"linear-gradient(135deg,#f59e0b,#b45309)",note:"Creator tool reviewer with highly engaged business-minded audience"},
+{name:"Vanessa Lau",flag:"🇨🇦",role:"Social Media / Online Business",niche:"Social Marketing",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"978K",l:"YT Subs"},{v:"410K",l:"IG Followers"},{v:"280K",l:"TikTok Fans"}],email:"hello@vanessalau.co",phone:null,soc:{yt:"https://youtube.com/@VanessaLau",ig:"https://instagram.com/vanessalau_co",tk:"https://tiktok.com/@vanessalau_co",tw:"https://x.com/vanessalauCo"},color:"linear-gradient(135deg,#f43f5e,#fb7185)",note:"Coaches use her recs for tools — high-purchase-intent audience"},
+{name:"Miles Beckler",flag:"🇺🇸",role:"Digital Marketing / Funnels",niche:"Conversion Tools",tier:"macro",plat:"youtube",stats:[{v:"634K",l:"YT Subs"},{v:"92K",l:"Email List"},{v:"60K",l:"X Followers"}],email:"miles@milesbeckler.com",phone:null,soc:{yt:"https://youtube.com/@MilesBeckler",tw:"https://x.com/milesbeckler"},color:"linear-gradient(135deg,#22c55e,#06b6d4)",note:"Funnel & conversion focused — popup tools are a core recommendation"},
+{name:"Kat Norton (Miss Excel)",flag:"🇺🇸",role:"Software / Productivity Tools",niche:"Software Tools",tier:"macro",plat:"tiktok instagram youtube",stats:[{v:"840K",l:"TikTok Fans"},{v:"620K",l:"IG Followers"},{v:"195K",l:"YT Subs"}],email:"kat@missexcel.com",phone:null,soc:{yt:"https://youtube.com/@MissExcel",ig:"https://instagram.com/miss.excel",tk:"https://tiktok.com/@miss.excel"},color:"linear-gradient(135deg,#10b981,#0ea5e9)",note:"Software tool reviewer with viral content style — great for product demos"},
+{name:"Alex Cattoni (Copy Posse)",flag:"🇨🇦",role:"Copywriting / Conversion Marketing",niche:"Conversion Copy",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"413K",l:"YT Subs"},{v:"137K",l:"IG Followers"},{v:"95K",l:"TikTok Fans"}],email:"hello@copyposse.com",phone:null,soc:{yt:"https://youtube.com/@AlexCattoni",ig:"https://instagram.com/copyposse",tk:"https://tiktok.com/@alexcattoni"},color:"linear-gradient(135deg,#f43f5e,#f97316)",note:"Copywriting & conversion audience — popup copy is a core topic"},
+{name:"Tatiana James",flag:"🇺🇸",role:"Online Business / E-commerce Tools",niche:"Business Software",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"547K",l:"YT Subs"},{v:"203K",l:"IG Followers"},{v:"180K",l:"TikTok Fans"}],email:"collabs@tatianajames.com",phone:null,soc:{yt:"https://youtube.com/@TatianaJames",ig:"https://instagram.com/tatiana.james",tk:"https://tiktok.com/@tatianajames"},color:"linear-gradient(135deg,#fb923c,#fbbf24)",note:"E-commerce + online biz audience who regularly buy SaaS tools"},
+{name:"AppSumo",flag:"🇺🇸",role:"SaaS Deals / Software Marketplace",niche:"SaaS Marketplace",tier:"mega",plat:"youtube instagram",stats:[{v:"303K",l:"YT Subs"},{v:"198K",l:"IG Followers"},{v:"1.2M",l:"Email List"}],email:"partners@appsumo.com",phone:null,soc:{yt:"https://youtube.com/@AppSumo",ig:"https://instagram.com/appsumo",tw:"https://x.com/appsumo"},color:"linear-gradient(135deg,#84cc16,#22c55e)",note:"1.2M email subscribers actively buy lifetime SaaS — list your deal here"},
+{name:"WPBeginner (Syed Balkhi)",flag:"🇺🇸",role:"WordPress / Web SaaS Tools",niche:"WordPress SaaS",tier:"macro",plat:"youtube instagram",stats:[{v:"351K",l:"YT Subs"},{v:"98K",l:"IG Followers"},{v:"400K",l:"Newsletter"}],email:"partnerships@wpbeginner.com",phone:null,soc:{yt:"https://youtube.com/@wpbeginner",ig:"https://instagram.com/wpbeginner",tw:"https://x.com/wpbeginner"},color:"linear-gradient(135deg,#16a34a,#065f46)",note:"WordPress plugin audience — Poper's WP integration makes this natural"},
+{name:"Brian Dean (Backlinko)",flag:"🇺🇸",role:"SEO / Content Marketing",niche:"SEO & Content",tier:"macro",plat:"youtube linkedin",stats:[{v:"583K",l:"YT Subs"},{v:"500K",l:"Email List"},{v:"100K",l:"LinkedIn"}],email:"brian@backlinko.com",phone:null,soc:{yt:"https://youtube.com/@Backlinko",tw:"https://x.com/backlinko",li:"https://linkedin.com/in/brianedean"},color:"linear-gradient(135deg,#2563eb,#4f46e5)",note:"SEO pros who drive traffic need popups to convert visitors — perfect pitch"},
+{name:"Sunny Lenarduzzi",flag:"🇨🇦",role:"YouTube Marketing / Business Tools",niche:"Marketing Tools",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"586K",l:"YT Subs"},{v:"154K",l:"IG Followers"},{v:"120K",l:"TikTok Fans"}],email:"media@sunnylenarduzzi.com",phone:null,soc:{yt:"https://youtube.com/@SunnyLenarduzzi",ig:"https://instagram.com/sunnylenarduzzi",tk:"https://tiktok.com/@sunnylenarduzzi"},color:"linear-gradient(135deg,#fbbf24,#f59e0b)",note:"Online business audience who buy marketing tools — strong fit"},
+{name:"Jade Beason",flag:"🇬🇧",role:"Content Creation / Creator Economy",niche:"Creator Economy",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"289K",l:"YT Subs"},{v:"328K",l:"IG Followers"},{v:"215K",l:"TikTok Fans"}],email:"hello@jadebeason.com",phone:null,soc:{yt:"https://youtube.com/@JadeBeason",ig:"https://instagram.com/jadebeason",tk:"https://tiktok.com/@jadebeason"},color:"linear-gradient(135deg,#e879f9,#c026d3)",note:"UK creator economy — good reach for Poper's UK & global expansion"},
+{name:"Gillian Perkins",flag:"🇺🇸",role:"Online Business / SaaS Tools",niche:"Business Tools",tier:"mid",plat:"youtube instagram",stats:[{v:"407K",l:"YT Subs"},{v:"73K",l:"IG Followers"},{v:"80K",l:"Newsletter"}],email:"hello@gillianperkins.com",phone:null,soc:{yt:"https://youtube.com/@GillianPerkins",ig:"https://instagram.com/gillianperkins",tw:"https://x.com/gillianperkins_"},color:"linear-gradient(135deg,#d946ef,#7c3aed)",note:"Online business tools reviewer — actively recommends SaaS to her audience"},
+{name:"Greg Isenberg",flag:"🇨🇦",role:"Startup Ideas / SaaS / AI Tools",niche:"Startup SaaS",tier:"mid",plat:"youtube tiktok linkedin",stats:[{v:"222K",l:"YT Subs"},{v:"310K",l:"X Followers"},{v:"180K",l:"LinkedIn"}],email:"greg@latecheckout.studio",phone:null,soc:{yt:"https://youtube.com/@GregIsenberg",tk:"https://tiktok.com/@gregisenberg",tw:"https://x.com/gregisenberg",li:"https://linkedin.com/in/gregisenberg"},color:"linear-gradient(135deg,#f97316,#facc15)",note:"Startup & SaaS idea community — Poper fits his product-led growth narrative"},
+{name:"The Futur (Chris Do)",flag:"🇺🇸",role:"Design / Brand / Business",niche:"Design Tools",tier:"macro",plat:"youtube instagram tiktok",stats:[{v:"2.21M",l:"YT Subs"},{v:"1.07M",l:"IG Followers"},{v:"800K",l:"TikTok Fans"}],email:"hello@thefutur.com",phone:null,soc:{yt:"https://youtube.com/@thefutur",ig:"https://instagram.com/thefutur",tk:"https://tiktok.com/@chrisdo",tw:"https://x.com/chrisdotedu"},color:"linear-gradient(135deg,#1e293b,#475569)",note:"Designers & agency owners who need lead gen tools — Poper's forms fit"},
+{name:"Justin Welsh",flag:"🇺🇸",role:"LinkedIn Creator / B2B Solopreneur",niche:"B2B Creator",tier:"macro",plat:"linkedin youtube",stats:[{v:"530K",l:"LI Followers"},{v:"215K",l:"Newsletter"},{v:"68K",l:"YT Subs"}],email:"justin@justinwelsh.me",phone:null,soc:{yt:"https://youtube.com/@justinwelsh",li:"https://linkedin.com/in/justinwelsh",tw:"https://x.com/thejustinwelsh"},color:"linear-gradient(135deg,#0a66c2,#1d4ed8)",note:"Newsletter with 215K subs who buy B2B tools — very targeted audience"},
+{name:"Santrel Media (Nate Black)",flag:"🇺🇸",role:"WordPress / Website Builder",niche:"Web Software",tier:"macro",plat:"youtube instagram",stats:[{v:"1.11M",l:"YT Subs"},{v:"123K",l:"IG Followers"},{v:"90K",l:"Newsletter"}],email:"nate@santrelmedia.com",phone:null,soc:{yt:"https://youtube.com/@SantrelMedia",ig:"https://instagram.com/santrelmedia",tw:"https://x.com/santrelmedia"},color:"linear-gradient(135deg,#f59e0b,#ef4444)",note:"Reviews website tools including popup & conversion plugins"},
+{name:"Jasmine Star",flag:"🇺🇸",role:"Social Media / Business Strategy",niche:"Social Strategy",tier:"macro",plat:"instagram youtube tiktok",stats:[{v:"510K",l:"IG Followers"},{v:"204K",l:"YT Subs"},{v:"180K",l:"TikTok Fans"}],email:"hello@jasminestar.com",phone:null,soc:{yt:"https://youtube.com/@JasmineStar",ig:"https://instagram.com/jasminestar",tk:"https://tiktok.com/@jasminestar"},color:"linear-gradient(135deg,#db2777,#9333ea)",note:"SMB + coach audience actively looking for lead gen tools"},
+{name:"Charlie Chang",flag:"🇺🇸",role:"Fintech / Business / SaaS Reviews",niche:"Fintech & SaaS",tier:"mid",plat:"youtube instagram tiktok",stats:[{v:"1.23M",l:"YT Subs"},{v:"396K",l:"TikTok Fans"},{v:"120K",l:"IG Followers"}],email:"contact@charliecchang.com",phone:null,soc:{yt:"https://youtube.com/@CharlieChang",ig:"https://instagram.com/charlie.chang",tk:"https://tiktok.com/@charliecchang"},color:"linear-gradient(135deg,#0f766e,#0ea5e9)",note:"Reviews SaaS tools and business software — engaged purchasing audience"},
+{name:"Nate O'Brien",flag:"🇺🇸",role:"Personal Finance / SaaS / Investing",niche:"Finance & SaaS",tier:"macro",plat:"youtube instagram",stats:[{v:"952K",l:"YT Subs"},{v:"153K",l:"IG Followers"},{v:"80K",l:"Newsletter"}],email:"nate@nateobrien.com",phone:null,soc:{yt:"https://youtube.com/@NateOBrien",ig:"https://instagram.com/nateobrien",tw:"https://x.com/NateOBrienYT"},color:"linear-gradient(135deg,#0f766e,#1d4ed8)",note:"Finance & side-hustle audience buys productivity and business tools"},
+{name:"Income School (Jim & Ricky)",flag:"🇺🇸",role:"Niche Sites / SEO / Lead Gen",niche:"Lead Gen",tier:"mid",plat:"youtube",stats:[{v:"261K",l:"YT Subs"},{v:"52K",l:"Email List"},{v:"30K",l:"X Followers"}],email:"hello@incomeschool.com",phone:null,soc:{yt:"https://youtube.com/@IncomeschoolHQ",tw:"https://x.com/incomeschool"},color:"linear-gradient(135deg,#0891b2,#7c3aed)",note:"Niche site builders who drive traffic and need popup tools to convert"},
+{name:"Ravi Abuvala",flag:"🇺🇸",role:"SaaS / Agency Lead Gen",niche:"Agency SaaS",tier:"mid",plat:"youtube instagram",stats:[{v:"203K",l:"YT Subs"},{v:"103K",l:"IG Followers"},{v:"50K",l:"Newsletter"}],email:"ravi@scalingwithsystems.com",phone:null,soc:{yt:"https://youtube.com/@RaviAbuvala",ig:"https://instagram.com/raviabuvala",tw:"https://x.com/raviabuvala"},color:"linear-gradient(135deg,#16a34a,#0ea5e9)",note:"Teaches agency owners to scale — Poper's lead capture is a key tool"},
+{name:"Ryan Scribner",flag:"🇺🇸",role:"Finance / SaaS Tools / Side Hustles",niche:"Finance Tools",tier:"mid",plat:"youtube instagram",stats:[{v:"623K",l:"YT Subs"},{v:"83K",l:"IG Followers"},{v:"60K",l:"Newsletter"}],email:"ryan@ryanscribner.com",phone:null,soc:{yt:"https://youtube.com/@Scribner",ig:"https://instagram.com/ryscribner",tw:"https://x.com/RyanScribner10"},color:"linear-gradient(135deg,#16a34a,#15803d)",note:"Side hustle & online biz audience — Poper's lifetime deal is attractive"},
+{name:"James Wedmore",flag:"🇺🇸",role:"Online Business / Digital Marketing",niche:"Online Business",tier:"mid",plat:"youtube instagram",stats:[{v:"177K",l:"YT Subs"},{v:"124K",l:"IG Followers"},{v:"100K",l:"Newsletter"}],email:"hello@jameswedmore.com",phone:null,soc:{yt:"https://youtube.com/@JamesWedmore",ig:"https://instagram.com/jameswedmore",tw:"https://x.com/jameswedmore"},color:"linear-gradient(135deg,#2563eb,#0ea5e9)",note:"Course creators & coaches who need email list building tools"},
+{name:"HubSpot",flag:"🇺🇸",role:"CRM / Marketing Platform",niche:"Marketing Platform",tier:"mega",plat:"youtube instagram linkedin",stats:[{v:"614K",l:"YT Subs"},{v:"205K",l:"IG Followers"},{v:"1.2M",l:"LinkedIn"}],email:"partnerships@hubspot.com",phone:null,soc:{yt:"https://youtube.com/@HubSpot",ig:"https://instagram.com/hubspot",tw:"https://x.com/HubSpot",li:"https://linkedin.com/company/hubspot"},color:"linear-gradient(135deg,#f97316,#ff7043)",note:"Co-marketing or integration listing — their audience overlaps perfectly"},
+{name:"Luria Petrucci (Live Streaming Pros)",flag:"🇺🇸",role:"Live Streaming / Video Tools",niche:"Streaming Tools",tier:"mid",plat:"youtube instagram",stats:[{v:"224K",l:"YT Subs"},{v:"62K",l:"IG Followers"},{v:"40K",l:"Newsletter"}],email:"luria@livestreamingpros.com",phone:null,soc:{yt:"https://youtube.com/@LiveStreamingPros",ig:"https://instagram.com/lurpea",tw:"https://x.com/lurpea"},color:"linear-gradient(135deg,#7c3aed,#9333ea)",note:"Streamers who sell digital products need popup & quiz tools"},
+{name:"Lyfe Marketing",flag:"🇺🇸",role:"Social Media Marketing Agency",niche:"Social Media Agency",tier:"mid",plat:"youtube instagram",stats:[{v:"151K",l:"YT Subs"},{v:"72K",l:"IG Followers"},{v:"50K",l:"Newsletter"}],email:"info@lyfemarketing.com",phone:null,soc:{yt:"https://youtube.com/@LyfeMarketing",ig:"https://instagram.com/lyfe.marketing",li:"https://linkedin.com/company/lyfe-marketing"},color:"linear-gradient(135deg,#06b6d4,#0ea5e9)",note:"Agency audience who recommend tools to SMB clients — reseller potential"},
+{name:"Lurn (Anik Singal)",flag:"🇺🇸",role:"Email Marketing / Sales Funnels",niche:"Email & Funnels",tier:"mid",plat:"youtube instagram",stats:[{v:"152K",l:"YT Subs"},{v:"103K",l:"IG Followers"},{v:"200K",l:"Email List"}],email:"support@lurn.com",phone:null,soc:{yt:"https://youtube.com/@Lurn",ig:"https://instagram.com/aniksingal",tw:"https://x.com/aniksingal"},color:"linear-gradient(135deg,#dc2626,#9f1239)",note:"200K email list of funnel builders who actively buy conversion tools"},
+{name:"WPress Doctor (Matt)",flag:"🇺🇸",role:"WordPress Tools / Website Reviews",niche:"WordPress Tools",tier:"micro",plat:"youtube",stats:[{v:"120K",l:"YT Subs"},{v:"30K",l:"Email List"},{v:"15K",l:"X Followers"}],email:"matt@wpressdoctor.com",phone:null,soc:{yt:"https://youtube.com/@wpressdoctor",tw:"https://x.com/wpressdoctor"},color:"linear-gradient(135deg,#16a34a,#0ea5e9)",note:"WordPress-specific reviews — Poper's WP plugin is a direct match"},
+{name:"Laurence Bradford",flag:"🇺🇸",role:"Tech / SaaS / Freelance Tools",niche:"Tech & Tools",tier:"mid",plat:"youtube instagram",stats:[{v:"57K",l:"YT Subs"},{v:"103K",l:"Newsletter"},{v:"40K",l:"IG Followers"}],email:"hello@learntocodewith.me",phone:null,soc:{yt:"https://youtube.com/@learntocodewithme",ig:"https://instagram.com/laurence.b",tw:"https://x.com/learncodewithme"},color:"linear-gradient(135deg,#8b5cf6,#d946ef)",note:"Tech & freelancer audience who buy productivity SaaS tools"},
+{name:"Kate Ahl (Simple Pin Media)",flag:"🇺🇸",role:"Pinterest / Social Marketing Tools",niche:"Pinterest Marketing",tier:"micro",plat:"youtube instagram",stats:[{v:"19K",l:"YT Subs"},{v:"31K",l:"IG Followers"},{v:"35K",l:"Newsletter"}],email:"hello@simplepinmedia.com",phone:null,soc:{yt:"https://youtube.com/@SimplePinMedia",ig:"https://instagram.com/simplepinmedia",tw:"https://x.com/simplepinmedia"},color:"linear-gradient(135deg,#e11d48,#db2777)",note:"Pinterest marketers need lead capture popups to grow email lists"},
+{name:"Andrew & Pete",flag:"🇬🇧",role:"Content Marketing / B2B SaaS",niche:"Content SaaS",tier:"micro",plat:"youtube instagram",stats:[{v:"31K",l:"YT Subs"},{v:"26K",l:"IG Followers"},{v:"20K",l:"Newsletter"}],email:"hello@andrewandpete.com",phone:null,soc:{yt:"https://youtube.com/@andrewandpete",ig:"https://instagram.com/andrewandpete",tw:"https://x.com/AndrewAndPete"},color:"linear-gradient(135deg,#f59e0b,#10b981)",note:"B2B content marketers in UK — niche but very high-trust audience"},
+{name:"Ollie Whitfield",flag:"🇬🇧",role:"Sales / SaaS GTM Strategy",niche:"Sales SaaS",tier:"micro",plat:"linkedin youtube",stats:[{v:"38K",l:"LI Followers"},{v:"16K",l:"YT Subs"},{v:"20K",l:"Newsletter"}],email:"ollie@growthlist.co",phone:null,soc:{yt:"https://youtube.com/@olliewhitfield",li:"https://linkedin.com/in/olliewhitfield",tw:"https://x.com/OllieWhitfield_"},color:"linear-gradient(135deg,#0a66c2,#06b6d4)",note:"B2B SaaS go-to-market — his audience are SaaS buyers & decision makers"},
+{name:"Nathalie Bacon",flag:"🇺🇸",role:"Mindset / Business Tools for Women",niche:"Mindset & Tools",tier:"micro",plat:"youtube instagram",stats:[{v:"29K",l:"YT Subs"},{v:"52K",l:"IG Followers"},{v:"40K",l:"Newsletter"}],email:"hello@nathaliebacon.com",phone:null,soc:{yt:"https://youtube.com/@NathalieBacon",ig:"https://instagram.com/nathaliebacon",tw:"https://x.com/nathaliebacon"},color:"linear-gradient(135deg,#c026d3,#9333ea)",note:"Coaches and entrepreneurs who build email lists — popup tools are perfect"},
+{name:"Income Mesh",flag:"🇺🇸",role:"Passive Income / Affiliate Tools",niche:"Affiliate Tools",tier:"micro",plat:"youtube",stats:[{v:"48K",l:"YT Subs"},{v:"22K",l:"Email List"},{v:"10K",l:"X Followers"}],email:"nate@incomemesh.com",phone:null,soc:{yt:"https://youtube.com/@IncomeMesh",tw:"https://x.com/IncomeMesh"},color:"linear-gradient(135deg,#0891b2,#0f766e)",note:"Passive income niche — lifetime deal tools are exactly what they promote"},
+{name:"Ross Winn (Podcast Insights)",flag:"🇺🇸",role:"Podcast Tools / SaaS Reviews",niche:"Podcast SaaS",tier:"micro",plat:"youtube",stats:[{v:"61K",l:"YT Subs"},{v:"82K",l:"Email List"},{v:"15K",l:"X Followers"}],email:"ross@podcastinsights.com",phone:null,soc:{yt:"https://youtube.com/@PodcastInsights",tw:"https://x.com/podcastinsights"},color:"linear-gradient(135deg,#8b5cf6,#6d28d9)",note:"Podcast audience builds audiences and needs email capture tools"},
+{name:"Moz (SEO Tools Channel)",flag:"🇺🇸",role:"SEO / Content Marketing Tools",niche:"SEO Tools",tier:"macro",plat:"youtube linkedin",stats:[{v:"111K",l:"YT Subs"},{v:"610K",l:"X Followers"},{v:"400K",l:"LinkedIn"}],email:"media@moz.com",phone:null,soc:{yt:"https://youtube.com/@Moz",tw:"https://x.com/Moz",li:"https://linkedin.com/company/moz"},color:"linear-gradient(135deg,#0ea5e9,#2563eb)",note:"SEO tool users drive traffic but struggle to convert — Poper solves this"},
+{name:"Kaibigan (Biz Tech AU)",flag:"🇦🇺",role:"Australian SaaS / Tech Business",niche:"AU Tech SaaS",tier:"micro",plat:"youtube instagram",stats:[{v:"67K",l:"YT Subs"},{v:"31K",l:"IG Followers"},{v:"20K",l:"Newsletter"}],email:"hello@kaibigan.com.au",phone:null,soc:{yt:"https://youtube.com/@KaibiBizTech",ig:"https://instagram.com/kaibigan.au"},color:"linear-gradient(135deg,#16a34a,#065f46)",note:"Australian tech tools niche — great for Poper's AUS market growth"},
+];
+
+// ═══ PARTNERSHIP STATE (persisted in localStorage) ═══
+const STORAGE_KEY = 'poper_partners_v1';
+let partners = {};
+try { partners = JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); } catch(e){}
+
+function savePartners(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(partners))}catch(e){} }
+
+// ═══ FILTERS ═══
+let platFlt='all', searchQ='', partnerOnly=false;
+let filtered = DATA.slice();
+let page = 1;
+const PER = 10;
+
+function applyFilters(){
+  filtered = DATA.filter(c=>{
+    const pOk = platFlt==='all' || c.plat.includes(platFlt);
+    const sOk = !searchQ || c.name.toLowerCase().includes(searchQ) || c.niche.toLowerCase().includes(searchQ) || c.role.toLowerCase().includes(searchQ);
+    const poOk = !partnerOnly || partners[c.name];
+    return pOk && sOk && poOk;
+  });
+  page = 1;
+  render();
+}
+function fltPlat(p,btn){ platFlt=p; document.querySelectorAll('.pill').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); applyFilters(); }
+function doSearch(q){ searchQ=q.toLowerCase(); applyFilters(); }
+function togglePartnerFilter(btn){
+  partnerOnly = !partnerOnly;
+  btn.classList.toggle('partner-on', partnerOnly);
+  btn.textContent = partnerOnly ? '✅ Partners Only' : '🤝 Partners Only';
+  applyFilters();
+}
+
+// ═══ TOGGLE PARTNERSHIP ═══
+function togglePartner(name, checkbox){
+  if(checkbox.checked){ partners[name]=true; } else { delete partners[name]; }
+  savePartners();
+  updatePartnerUI(name, checkbox.checked);
+  updateSummary();
+  updateKPI();
+}
+
+function updatePartnerUI(name, isPartner){
+  // update all cards for this creator (could span pages)
+  document.querySelectorAll('.card').forEach(card=>{
+    if(card.dataset.name === name){
+      card.classList.toggle('partnered', isPartner);
+      const pt = card.querySelector('.partner-text');
+      if(pt){ pt.textContent = isPartner ? 'Partnered ✓' : 'Mark as Partnered'; pt.className = 'partner-text'+(isPartner?' active':''); }
+    }
+  });
+}
+
+function updateSummary(){
+  const count = Object.keys(partners).length;
+  const summaryEl = document.getElementById('partner-summary');
+  const textEl = document.getElementById('ps-text');
+  const avasEl = document.getElementById('ps-avatars');
+  summaryEl.classList.toggle('visible', count > 0);
+  if(count > 0){
+    textEl.textContent = `${count} Partnership${count!==1?'s':''} Active`;
+    const names = Object.keys(partners).slice(-5);
+    avasEl.innerHTML = names.map(n=>{
+      const c = DATA.find(d=>d.name===n);
+      if(!c) return '';
+      const ini = n.split(' ').filter(w=>/[A-Z]/.test(w[0])).slice(0,2).map(w=>w[0]).join('').slice(0,2)||n.slice(0,2).toUpperCase();
+      return `<div class="ps-ava" style="background:${c.color.match(/#[0-9a-f]{3,8}/i)?.[0]||'#ff5c00'}">${ini}</div>`;
+    }).join('');
+  }
+}
+
+function updateKPI(){
+  const count = Object.keys(partners).length;
+  document.getElementById('kpi-partners').textContent = count;
+}
+
+// ═══ EMAIL TEMPLATE ═══
+function getEmail(c){
+  const first = c.name.split(' ')[0];
+  return `Subject: Partnership Opportunity — 35% Commission on Every Sale (Poper.ai)
+
+Hi ${first},
+
+I'm Thiyagu from Poper.ai — an AI-powered popup, form, quiz and lead-gen platform used by 11,000+ brands. I've been following your content and love how you cover ${c.niche.toLowerCase()} — your audience is exactly who we built Poper for.
+
+Why this is a great fit for you:
+• ${c.note}
+• You earn 35% recurring commission on every paying customer you refer
+• Works on both Lifetime deals and 12-month plans
+• We provide ready-made content assets, demo access, and your own tracking link
+
+With your audience of ${c.stats[0].v} ${c.stats[0].l.toLowerCase()}, even a single mention could drive meaningful results for both of us.
+
+Poper is completely free to try — I'd love to set you up with a full account so you can experience it before deciding anything.
+
+Would you be open to a quick 15-minute call this week?
+
+Best,
+Thiyagu
+Partnerships — Poper.ai
+https://www.poper.ai/affiliate/`;
+}
+
+// ═══ RENDER ═══
+const tierCls={mega:'t-mega',macro:'t-macro',mid:'t-mid',micro:'t-micro'};
+const tierLbl={mega:'Mega',macro:'Macro',mid:'Mid-Tier',micro:'Micro'};
+const rankCls=(i)=>i<3?'rank gold':i<10?'rank silver':i<20?'rank bronze':'rank';
+
+function initials(n){ return n.split(' ').filter(w=>/[A-Za-z]/.test(w[0])).slice(0,2).map(w=>w[0].toUpperCase()).join('').slice(0,2)||'??'; }
+
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderCard(c, idx){
+  const ini = initials(c.name);
+  const ac = c.color.match(/#[0-9a-f]{3,8}/i)?.[0]||'#ff5c00';
+  const isPartner = !!partners[c.name];
+  const socHtml = Object.entries(c.soc||{}).map(([k,v])=>{
+    const ico={yt:'▶',ig:'📷',tk:'♪',tw:'𝕏',li:'in'}[k]||'🔗';
+    return `<a href="${v}" target="_blank" rel="noopener" class="soc ${k}" title="${k}">${ico}</a>`;
+  }).join('');
+  const metricsHtml = c.stats.map(s=>`<div class="met"><div class="met-v">${s.v}</div><div class="met-l">${s.l}</div></div>`).join('');
+  const emailBody = getEmail(c);
+  const toggleId = 'tgl_'+idx;
+  const globalIdx = DATA.indexOf(c);
+
+  return `
+  <div class="card${isPartner?' partnered':''}" style="--_ac:${ac}" data-plat="${c.plat}" data-name="${c.name}">
+    <span class="${rankCls(globalIdx)}">#${globalIdx+1}</span>
+    <div class="card-top">
+      <div class="avi" style="background:${c.color}">${ini}</div>
+      <div class="info">
+        <div class="cname">${c.name}</div>
+        <div class="cmeta"><span class="flag">${c.flag}</span><span class="role">${c.role}</span></div>
+        <div class="tags"><span class="niche">${c.niche}</span><span class="tier-badge ${tierCls[c.tier]}">${tierLbl[c.tier]}</span></div>
+      </div>
+    </div>
+    <div class="metrics">${metricsHtml}</div>
+    <div class="copy-block">
+      ${c.email?`<div class="copy-row"><span class="copy-ico">✉</span><div class="chip" onclick="copyVal('${c.email}','email')" title="Click to copy email"><span class="val">${c.email}</span><span class="cp">⎘ copy</span></div></div>`:''}
+      ${c.phone?`<div class="copy-row"><span class="copy-ico">📞</span><div class="chip" onclick="copyVal('${c.phone}','phone')" title="Click to copy phone"><span class="val">${c.phone}</span><span class="cp">⎘ copy</span></div></div>`:''}
+    </div>
+    <div class="soc-row">${socHtml}</div>
+
+    <!-- PARTNERSHIP TOGGLE -->
+    <div class="partner-bar">
+      <div class="partner-label">
+        <span class="partner-icon">🤝</span>
+        <span class="partner-text${isPartner?' active':''}">${isPartner?'Partnered ✓':'Mark as Partnered'}</span>
+        <span class="partner-badge">Partner</span>
+      </div>
+      <div class="toggle-wrap">
+        <input type="checkbox" class="toggle-inp" id="${toggleId}" ${isPartner?'checked':''} onchange="togglePartner('${c.name.replace(/'/g,"\\'")}',this)">
+        <label class="toggle-slider" for="${toggleId}"></label>
+      </div>
+    </div>
+
+    <div class="tmpl-wrap">
+      <div class="tmpl-head">
+        <span class="tmpl-lbl">✉ Personalized Outreach Email</span>
+        <button class="tmpl-copy-btn" onclick="copyEmail(this,'${btoa(encodeURIComponent(emailBody))}')">⎘ Copy Email</button>
+      </div>
+      <div class="tmpl-body">${escHtml(emailBody)}</div>
+    </div>
+  </div>`;
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  const pgDiv = document.getElementById('pg');
+  const head = document.getElementById('sec-head');
+  const total = filtered.length;
+  const pages = Math.max(1,Math.ceil(total/PER));
+  page = Math.min(page,pages);
+  const start = (page-1)*PER, end = Math.min(start+PER,total);
+  const slice = filtered.slice(start,end);
+  grid.innerHTML = slice.length ? slice.map((c,i)=>renderCard(c,start+i)).join('') : `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:32px;margin-bottom:12px">🔍</div><div style="font-size:15px;font-weight:600">No creators found</div><div style="font-size:12px;margin-top:6px">Try adjusting your filters</div></div>`;
+  head.textContent = `${total} Creator${total!==1?'s':''} · Showing ${total?start+1:0}–${end} of ${total} (Page ${page}/${pages})`;
+  // pagination
+  if(pages>1){
+    let pgHtml = `<button class="pg-btn" onclick="goPg(${page-1})" ${page<=1?'disabled':''}>← Prev</button><div class="pg-num">`;
+    for(let p=1;p<=pages;p++){ pgHtml+=`<button class="pg-n${p===page?' cur':''}" onclick="goPg(${p})">${p}</button>`; }
+    pgHtml += `</div><button class="pg-btn" onclick="goPg(${page+1})" ${page>=pages?'disabled':''}>Next →</button>`;
+    pgDiv.innerHTML = pgHtml;
+  } else { pgDiv.innerHTML=''; }
+}
+
+function goPg(p){ page=p; render(); document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+// ═══ COPY ═══
+function copyVal(val,type){
+  navigator.clipboard.writeText(val).then(()=>showToast(`${type==='email'?'✉':'📞'} ${val} copied!`));
+}
+function copyEmail(btn,b64){
+  try{
+    const txt = decodeURIComponent(atob(b64));
+    navigator.clipboard.writeText(txt).then(()=>{
+      showToast('✉ Email template copied!');
+      btn.textContent='✓ Copied!';
+      setTimeout(()=>{ btn.textContent='⎘ Copy Email'; },2200);
+    });
+  }catch(e){ showToast('Copy failed — select manually'); }
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ═══ INIT ═══
+render();
+updateSummary();
+updateKPI();
+</script>
+</body>
+</html>
